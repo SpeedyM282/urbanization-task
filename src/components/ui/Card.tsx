@@ -1,0 +1,19 @@
+import { cn } from '../../utils/cn';
+
+interface CardProps {
+  children: React.ReactNode;
+  className?: string;
+}
+
+export function Card({ children, className }: CardProps) {
+  return (
+    <div
+      className={cn(
+        'rounded-xl border border-gray-200 bg-white p-5 shadow-sm dark:border-gray-700 dark:bg-gray-800',
+        className
+      )}
+    >
+      {children}
+    </div>
+  );
+}
