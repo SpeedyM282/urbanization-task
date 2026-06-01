@@ -37,7 +37,6 @@ export function ObjectForm({ editTarget, onClose, onMapPick }: ObjectFormProps) 
 
   const [form, setForm] = useState<ObjectFormData>(empty);
   const [errors, setErrors] = useState<FormErrors>({});
-  const [pickingFromMap, setPickingFromMap] = useState(false);
 
   useEffect(() => {
     if (editTarget) {
@@ -85,15 +84,6 @@ export function ObjectForm({ editTarget, onClose, onMapPick }: ObjectFormProps) 
     onClose();
   };
 
-  const handlePickFromMap = () => {
-    if (!onMapPick) return;
-    setPickingFromMap(true);
-    onMapPick((lat, lng) => {
-      setForm((f) => ({ ...f, lat: lat.toFixed(6), lng: lng.toFixed(6) }));
-      setErrors((e) => ({ ...e, lat: undefined, lng: undefined }));
-      setPickingFromMap(false);
-    });
-  };
 
   const inputCls = (err?: string) =>
     cn(
