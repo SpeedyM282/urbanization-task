@@ -7,7 +7,6 @@ import { cn } from '../../utils/cn';
 interface ObjectFormProps {
   editTarget?: GeoObject | null;
   onClose: () => void;
-  onMapPick?: (cb: (lat: number, lng: number) => void) => void;
 }
 
 const empty: ObjectFormData = {
@@ -31,7 +30,7 @@ function validate(data: ObjectFormData): FormErrors {
   return e;
 }
 
-export function ObjectForm({ editTarget, onClose, onMapPick }: ObjectFormProps) {
+export function ObjectForm({ editTarget, onClose }: ObjectFormProps) {
   const addObject = useStore((s) => s.addObject);
   const updateObject = useStore((s) => s.updateObject);
 

@@ -15,8 +15,8 @@ export default function App() {
   const [showForm, setShowForm] = useState(false);
   const [editTarget, setEditTarget] = useState<GeoObject | null>(null);
   const [focusedObject, setFocusedObject] = useState<GeoObject | null>(null);
-  const [showMap, setShowMap] = useState(true);
-  const [pickCallback, setPickCallback] = useState<((lat: number, lng: number) => void) | null>(null);
+  const [showMap] = useState(true);
+  const [pickCallback] = useState<((lat: number, lng: number) => void) | null>(null);
 
   useEffect(() => {
     if (darkMode) {
@@ -36,13 +36,7 @@ export default function App() {
     setShowForm(true);
   };
 
-  const handleMapPick = (cb: (lat: number, lng: number) => void) => {
-    setShowMap(true);
-    setPickCallback(() => (lat: number, lng: number) => {
-      cb(lat, lng);
-      setPickCallback(null);
-    });
-  };
+
 
   return (
     <div className="min-h-screen bg-gray-50 dark:bg-gray-900 transition-colors">
@@ -97,7 +91,6 @@ export default function App() {
             onEdit={handleEdit}
             onFocus={(obj) => {
               setFocusedObject(obj);
-              setShowMap(true);
             }}
           />
         </div>
@@ -110,7 +103,6 @@ export default function App() {
             setShowForm(false);
             setEditTarget(null);
           }}
-          onMapPick={handleMapPick}
         />
       )}
     </div>
